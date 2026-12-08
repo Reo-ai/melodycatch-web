@@ -367,6 +367,13 @@ export class AutoComposeSession {
     this.tickTimer = window.setTimeout(tick, 0) as unknown as number;
   }
 
+  /** いま書き込んでいる曲の中の位置 (秒)。再生バーを追いかけさせるために使う。 */
+  positionSec(): number {
+    if (!this.startedAt) return 0;
+    const sec = ((performance.now() - this.startedAt) / 1000) * this.speed;
+    return Math.max(0, Math.min(this.song.totalSec, sec));
+  }
+
   stop(): void {
     this.running = false;
     if (this.tickTimer !== null) {

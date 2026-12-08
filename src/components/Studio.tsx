@@ -1088,6 +1088,8 @@ export default function Studio({ scale, onScaleChange }: StudioProps) {
   // それ以外は livePlayheadSec (ライブ書き込み用カーソル) を、ユーザーが
   // ルーラを直接クリックしたときは seekedSec を返す。
   const getPlayheadSec = useCallback(() => {
+    // 自動作曲中は、いま書き込んでいる位置に再生バーを置く (本物の DAW の録音と同じ見え方)
+    if (autoComposeRef.current) return autoComposeRef.current.positionSec();
     if (sessionRef.current && stateRef.current === "recording") {
       return sessionRef.current.elapsedSec();
     }
@@ -2071,6 +2073,10 @@ export default function Studio({ scale, onScaleChange }: StudioProps) {
     );
     autoComposeRef.current = session;
     session.start(autoComposeSpeed);
+    // 書き込まれていく様子が見えるように、ピアノロールを画面に出す
+    document
+      .querySelector('[data-pianoroll-area="1"]')
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function stopAutoCompose() {
@@ -2542,7 +2548,8 @@ export default function Studio({ scale, onScaleChange }: StudioProps) {
       (armed !== "vocal" && vocal.notes.length > 0) ||
       (armed !== "drum" && drum.notes.length > 0) ||
       (armed !== "drumAcoustic" && drumAcoustic.notes.length > 0));
-  const isActive = state === "recording" || playing;
+  // 自動作曲中も「動いている」扱いにして、ピアノロールが再生バーを追いかけるようにする
+  const isActive = state === "recording" || playing || autoComposing;
   const recordingLayerId: LayerId | null =
     state === "recording" ? armed : null;
   const trackInfo: { id: LayerId; layer: Layer; label: string }[] = [

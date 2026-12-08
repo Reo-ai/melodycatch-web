@@ -552,9 +552,11 @@ function PianoRoll({
           if (isActive) {
             // アクティブ追尾: バーが画面右側半分に入ったらスクロール、
             // 左 30% を目安に表示しなおす。これで再生中に常に少し先まで見える。
-            const followThreshold = viewLeft + viewWidth * 0.5;
-            if (x > followThreshold || x < viewLeft) {
-              el.scrollLeft = Math.max(0, x - viewWidth * 0.3);
+            // 本物の DAW と同じ「ページ送り」: バーが右端の手前まで来たら、
+            // バーが左端近くに来るように 1 画面ぶん切り替える (小刻みに動かさない)。
+            const flipAt = viewRight - Math.max(24, viewWidth * 0.06);
+            if (x > flipAt || x < viewLeft) {
+              el.scrollLeft = Math.max(0, x - viewWidth * 0.08);
             }
           } else {
             if (x > viewRight - 100) {
