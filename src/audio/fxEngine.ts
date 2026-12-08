@@ -65,6 +65,12 @@ let crashBuf: Tone.ToneAudioBuffer | null = null;
 let crashRevBuf: Tone.ToneAudioBuffer | null = null;
 let kickBuf: Tone.ToneAudioBuffer | null = null;
 let samplesRequested = false;
+// 長く鳴る本物の録音 (Studio V2 キット: クラッシュ 11 秒 / ライド 10 秒 など)
+let longCrashBuf: Tone.ToneAudioBuffer | null = null;
+let longCrashRevBuf: Tone.ToneAudioBuffer | null = null;
+let longRideRevBuf: Tone.ToneAudioBuffer | null = null;
+let openHatBuf: Tone.ToneAudioBuffer | null = null;
+let lowTomBuf: Tone.ToneAudioBuffer | null = null;
 
 /** 本物のシンバル / キックの録音を読み込む (1 回だけ)。 */
 function loadFxSamples(): void {
@@ -77,6 +83,161 @@ function loadFxSamples(): void {
     b.reverse = true; // 逆再生用
   });
   kickBuf = new Tone.ToneAudioBuffer(`${base}kick/7.mp3`);
+  // 2026-12-08 合成の「シャー」「ヒューン」をやめ、長く鳴る本物のシンバル / タムの録音から FX を作る
+  const v2 = `${import.meta.env.BASE_URL}drums/studio-v2/`;
+  const rev = (b: Tone.ToneAudioBuffer) => {
+    b.reverse = true;
+  };
+  longCrashBuf = new Tone.ToneAudioBuffer(`${v2}crash/5.mp3`);
+  longCrashRevBuf = new Tone.ToneAudioBuffer(`${v2}crash/5.mp3`, rev);
+  longRideRevBuf = new Tone.ToneAudioBuffer(`${v2}ride/5.mp3`, rev);
+  openHatBuf = new Tone.ToneAudioBuffer(`${v2}hh_open/7.mp3`);
+  lowTomBuf = new Tone.ToneAudioBuffer(`${v2}tom_lo/7.mp3`);
+}
+
+let legacyFx = false;
+/** 聞き比べ用: true にすると以前の合成の FX で鳴らす。 */
+export function setFxLegacy(on: boolean): void {
+  legacyFx = on;
+}
+
+const ok = (b: Tone.ToneAudioBuffer | null): b is Tone.ToneAudioBuffer => !!b && b.loaded;
+
+interface RealOpts {
+  buf: Tone.ToneAudioBuffer;
+  t: number;
+  dur: number;
+  offset?: number;
+  gain: number;
+  /** 音量の動き: "swell" = だんだん大きく / "decay" = だんだん小さく / "flat" */
+  shape: "swell" | "decay" | "flat";
+  rate?: [number, number];
+  filter?: { type: BiquadFilterType; from: number; to: number; q?: number };
+}
+
+/** 本物の録音を、音量・速さ (= 高さ)・フィルタを動かしながら鳴らす。 */
+function playReal(o: RealOpts): void {
+  const bus = ensureFxBus();
+  const end = o.t + o.dur;
+  const g = new Tone.Gain(0).connect(bus);
+  const nodes: Array<{ dispose: () => unknown }> = [g];
+  let head: Tone.ToneAudioNode = g;
+  if (o.filter) {
+    const f = new Tone.Filter({ type: o.filter.type, frequency: o.filter.from, Q: o.filter.q ?? 0.7 }).connect(g);
+    f.frequency.setValueAtTime(o.filter.from, o.t);
+    f.frequency.exponentialRampToValueAtTime(o.filter.to, end);
+    nodes.push(f);
+    head = f;
+  }
+  if (o.shape === "swell") {
+    g.gain.setValueAtTime(o.gain * 0.05, o.t);
+    g.gain.exponentialRampToValueAtTime(o.gain, end - 0.03);
+    g.gain.linearRampToValueAtTime(0, end);
+  } else if (o.shape === "decay") {
+    g.gain.setValueAtTime(0, o.t);
+    g.gain.linearRampToValueAtTime(o.gain, o.t + 0.01);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, o.gain * 0.01), end);
+    g.gain.linearRampToValueAtTime(0, end + 0.05);
+  } else {
+    g.gain.setValueAtTime(0, o.t);
+    g.gain.linearRampToValueAtTime(o.gain, o.t + 0.02);
+    g.gain.setValueAtTime(o.gain, end - 0.05);
+    g.gain.linearRampToValueAtTime(0, end);
+  }
+  const src = new Tone.ToneBufferSource({ url: o.buf }).connect(head);
+  if (o.rate) {
+    src.playbackRate.setValueAtTime(o.rate[0], o.t);
+    src.playbackRate.exponentialRampToValueAtTime(o.rate[1], end);
+  }
+  src.start(o.t, Math.max(0, o.offset ?? 0));
+  src.stop(end + 0.08);
+  nodes.push(src);
+  disposeLater(nodes, o.dur + 1.0);
+}
+
+/** 逆再生の録音の「終わりの dur 秒ぶん」から鳴らすための開始位置 (速さが変わるぶん余裕を取る)。 */
+function tailOffset(buf: Tone.ToneAudioBuffer, dur: number, avgRate = 1): number {
+  return Math.max(0, buf.duration - dur * avgRate * 1.08 - 0.05);
+}
+
+/** 本物の録音で FX を鳴らす。録音がまだ読めていなければ false (呼び出し側が合成の音で代わりに鳴らす)。 */
+function triggerRealFx(midi: number, durationSec: number, velocity: number, time?: number): boolean {
+  const t = time ?? Tone.now();
+  const level = 0.55 + velocity * 0.45;
+  switch (midi) {
+    case FX_WHITE_NOISE: {
+      if (durationSec < 1.2) {
+        // 短い「シャッ」: 本物のオープンハイハットを短く切る
+        if (!ok(openHatBuf)) return false;
+        playReal({ buf: openHatBuf, t, dur: Math.max(0.12, durationSec), gain: 7 * level, shape: "decay",
+          filter: { type: "highpass", from: 2500, to: 5000 } });
+      } else {
+        // 長い空気感: 本物のクラッシュの余韻を薄く流す (叩いた瞬間は飛ばす)
+        if (!ok(longCrashBuf)) return false;
+        playReal({ buf: longCrashBuf, t, dur: Math.min(durationSec, 9), offset: 0.25, gain: 1.6 * level, shape: "decay",
+          filter: { type: "highpass", from: 3000, to: 6000 } });
+      }
+      return true;
+    }
+    case FX_SWEEP_UP: {
+      // 逆再生のライドシンバルがふくらんで、明るく開いていく
+      if (!ok(longRideRevBuf)) return false;
+      const dur = Math.max(0.25, Math.min(6, durationSec));
+      playReal({ buf: longRideRevBuf, t, dur, offset: tailOffset(longRideRevBuf, dur, 1.1), gain: 9 * level, shape: "swell",
+        rate: [1.0, 1.2], filter: { type: "highpass", from: 700, to: 5000 } });
+      return true;
+    }
+    case FX_SWEEP_DOWN: {
+      // 本物のクラッシュが、暗く低くなりながら消えていく
+      if (!ok(longCrashBuf)) return false;
+      const dur = Math.max(0.25, Math.min(6, durationSec));
+      playReal({ buf: longCrashBuf, t, dur, offset: 0.12, gain: 1.4 * level, shape: "decay",
+        rate: [1.0, 0.75], filter: { type: "lowpass", from: 12000, to: 700 } });
+      return true;
+    }
+    case FX_RISER: {
+      // 逆再生のクラッシュが、音程ごと上がりながら大きくなる。ライドの逆再生を重ねて厚みを出す
+      if (!ok(longCrashRevBuf) || !ok(longRideRevBuf)) return false;
+      const dur = Math.max(0.6, Math.min(8, durationSec));
+      playReal({ buf: longCrashRevBuf, t, dur, offset: tailOffset(longCrashRevBuf, dur, 1.0), gain: 14 * level, shape: "swell",
+        rate: [0.75, 1.3], filter: { type: "highpass", from: 300, to: 3500 } });
+      playReal({ buf: longRideRevBuf, t, dur, offset: tailOffset(longRideRevBuf, dur, 1.15), gain: 6 * level, shape: "swell",
+        rate: [0.9, 1.45], filter: { type: "bandpass", from: 900, to: 9000, q: 0.9 } });
+      return true;
+    }
+    case FX_DOWNLIFTER: {
+      // 本物のクラッシュが音程ごと落ちていく + 体に響く低い音が下がる
+      if (!ok(longCrashBuf)) return false;
+      const dur = Math.max(0.4, Math.min(6, durationSec));
+      playReal({ buf: longCrashBuf, t, dur, offset: 0.1, gain: 3.4 * level, shape: "decay",
+        rate: [1.0, 0.5], filter: { type: "lowpass", from: 9000, to: 300 } });
+      const bus = ensureFxBus();
+      const sub = new Tone.Oscillator({ frequency: 90, type: "sine" });
+      const subGain = new Tone.Gain(0);
+      sub.chain(subGain, bus);
+      sub.frequency.setValueAtTime(90, t);
+      sub.frequency.exponentialRampToValueAtTime(34, t + dur);
+      subGain.gain.setValueAtTime(0.0001, t);
+      subGain.gain.exponentialRampToValueAtTime(0.32 * level, t + 0.03);
+      subGain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      sub.start(t).stop(t + dur + 0.05);
+      disposeLater([sub, subGain], dur + 0.8);
+      return true;
+    }
+    case FX_FALL: {
+      // 本物のフロアタムを叩き、音程が下へ落ちていく
+      if (!ok(lowTomBuf)) return false;
+      const dur = Math.max(0.3, Math.min(2.6, durationSec));
+      playReal({ buf: lowTomBuf, t, dur, gain: 0.85 * level, shape: "decay", rate: [1.0, 0.5] });
+      if (fxHallSend) {
+        fxHallSend.gain.setValueAtTime(0.4, t);
+        fxHallSend.gain.linearRampToValueAtTime(0.18, t + 1.0);
+      }
+      return true;
+    }
+    default:
+      return false;
+  }
 }
 
 /** FX で使う録音を先に読み込んでおく。 */
@@ -420,6 +581,8 @@ export function triggerFx(
   time?: number,
 ): void {
   void ensureAudio();
+  // まず本物の録音で鳴らす。録音がまだ読めていない時だけ、下の合成の音で代わりに鳴らす
+  if (!legacyFx && triggerRealFx(midi, durationSec, velocity, time)) return;
   switch (midi) {
     case FX_WHITE_NOISE:
       triggerWhiteNoise(durationSec, velocity, time);
