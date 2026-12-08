@@ -78,14 +78,14 @@ export function studioLayerFor(velocity: number, layers: number): number {
   return Math.max(0, Math.min(layers - 1, Math.round(((v - 0.3) / 0.6) * (layers - 1))));
 }
 
-export function studioVelocityGain(dir: string, file: number, velocity: number): number {
+export function studioVelocityGain(dir: string, file: number, velocity: number, curve = 1.5): number {
   const v = Number.isFinite(velocity) ? Math.max(0, Math.min(1, velocity)) : 0;
   if (v === 0) return 0;
   const levels = STUDIO_ATTACK_DB[dir];
-  if (!levels || levels[file] === undefined) return Math.pow(v, 1.5);
+  if (!levels || levels[file] === undefined) return Math.pow(v, curve);
   const reference = STUDIO_REFERENCE_DB[dir] ?? Math.max(...levels);
   const compensation = Math.pow(10, (reference - levels[file]) / 20);
-  return compensation * Math.pow(v, 1.5);
+  return compensation * Math.pow(v, curve);
 }
 
 // Stable family balance, independent of the gain of the recording microphone.

@@ -246,6 +246,27 @@ const STUDIO_KIT: Partial<Record<number, StudioInstrument>> = {
   // ハンドクラップ (Karoryfer body_percussion, CC0): 弱 / 強 の 2 段 × 2 テイク
   [DRUM_CLAP_MIDI]: { dir: "clap", layers: 2, takes: 2, gainDb: -8 },
 };
+/**
+ * Studio V2 のハイハットだけの補正 (頭上のマイクで録った音なので、そのままだと胴鳴りが多い)。
+ *   1) 低い成分を切る: そのままだと音色がライドとほぼ同じ配分になり、ライドのように聞こえた。
+ *   2) 音量を上げる: キックより 19〜32dB 小さく鳴って埋もれていた (実測)。
+ *   boostDb    : 音量を上げる量 (低い成分を切って減る分を含む)
+ *   curve      : 強さ → 音量の曲がり方 (小さいほど弱い音が小さくなりすぎない)
+ *   layerShift : 明るい (強く叩いた) 録音を選びやすくする量
+ *   hpf        : これより低い成分を切る (Hz)
+ */
+const V2_HAT_TUNING: Record<string, { boostDb: number; curve: number; layerShift: number; hpf: number }> = {
+  hh_closed: { boostDb: 8, curve: 0.9, layerShift: 0.15, hpf: 4500 },
+  hh_open: { boostDb: 9, curve: 0.9, layerShift: 0.1, hpf: 3000 },
+};
+const aV2HatFilters: Record<string, Tone.Filter> = {};
+function v2HatInput(dir: string, hpf: number): Tone.Filter | null {
+  if (!aBus) return null;
+  if (!aV2HatFilters[dir]) {
+    aV2HatFilters[dir] = new Tone.Filter({ type: "highpass", frequency: hpf, rolloff: -12, Q: 0.7 }).connect(aBus);
+  }
+  return aV2HatFilters[dir];
+}
 let aStudioMode = false;
 let selectedStudio: "studio" | "studioV2" = "studio";
 let studioLoadGeneration = 0;
@@ -317,7 +338,8 @@ function triggerStudio(midi: number, time: number, velocity: number): boolean {
   if (!aStudioMode || !aStudioBuffers || !aBus) return false;
   const inst = (selectedStudio === "studio" ? LEGACY_STUDIO_KIT : STUDIO_KIT)[midi];
   if (!inst) return false; // Studio キットに無い楽器はシンセで鳴らす
-  const layer = studioLayerFor(velocity, inst.layers);
+  const hatTuning = selectedStudio === "studioV2" ? V2_HAT_TUNING[inst.dir] : undefined;
+  const layer = studioLayerFor(Math.min(1, velocity + (hatTuning?.layerShift ?? 0)), inst.layers);
   const take = (aStudioTakeCursor[midi] ?? 0) % inst.takes;
   aStudioTakeCursor[midi] = take + 1;
   const key = studioKey(midi, layer * inst.takes + take);
@@ -337,10 +359,12 @@ function triggerStudio(midi: number, time: number, velocity: number): boolean {
     url: buffer,
     playbackRate: inst.rate ?? 1,
     fadeOut: 0.04,
-  }).connect(aBus);
+  }).connect((hatTuning && v2HatInput(inst.dir, hatTuning.hpf)) || aBus);
   // 音色の強弱と録音レベルを分離。境界でハットが13〜16dB跳ねるのを防ぐ。
   const gainFor = selectedStudio === "studio" ? legacyVelocityGain : studioVelocityGain;
-  const fineGain = gainFor(inst.dir, layer * inst.takes + take, velocity);
+  const fineGain = hatTuning
+    ? studioVelocityGain(inst.dir, layer * inst.takes + take, velocity, hatTuning.curve) * Tone.dbToGain(hatTuning.boostDb)
+    : gainFor(inst.dir, layer * inst.takes + take, velocity);
   src.onended = () => {
     aOpenHatSources = aOpenHatSources.filter((x) => x !== src);
     src.dispose();
