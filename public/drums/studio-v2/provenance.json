@@ -364,99 +364,291 @@
     },
     {
       "output": "tom_hi/0.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl2.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl2.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl2.flac",
+        "Samples/oh/htom/oh_htom_center_vl2.flac",
+        "Samples/room/htom/room_htom_center_vl2.flac"
+      ],
       "peakDb": -26.56081255271008,
-      "attackDb": -37.46106793397492
+      "attackDb": -37.46106793397492,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_hi/1.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl3.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl3.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl3.flac",
+        "Samples/oh/htom/oh_htom_center_vl3.flac",
+        "Samples/room/htom/room_htom_center_vl3.flac"
+      ],
       "peakDb": -25.14361389226047,
-      "attackDb": -36.53777170842523
+      "attackDb": -36.53777170842523,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_hi/2.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl6.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl6.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl6.flac",
+        "Samples/oh/htom/oh_htom_center_vl6.flac",
+        "Samples/room/htom/room_htom_center_vl6.flac"
+      ],
       "peakDb": -13.362386844836067,
-      "attackDb": -26.3299508102348
+      "attackDb": -26.3299508102348,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_hi/3.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl7.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl7.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl7.flac",
+        "Samples/oh/htom/oh_htom_center_vl7.flac",
+        "Samples/room/htom/room_htom_center_vl7.flac"
+      ],
       "peakDb": -11.917438587536067,
-      "attackDb": -25.05247199900826
+      "attackDb": -25.05247199900826,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_hi/4.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl10.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl10.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl10.flac",
+        "Samples/oh/htom/oh_htom_center_vl10.flac",
+        "Samples/room/htom/room_htom_center_vl10.flac"
+      ],
       "peakDb": -8.69417326236562,
-      "attackDb": -22.14173469856734
+      "attackDb": -22.14173469856734,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_hi/5.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl11.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl11.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl11.flac",
+        "Samples/oh/htom/oh_htom_center_vl11.flac",
+        "Samples/room/htom/room_htom_center_vl11.flac"
+      ],
       "peakDb": -6.108386477529539,
-      "attackDb": -19.95151370873099
+      "attackDb": -19.95151370873099,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_hi/6.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl14.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl14.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl14.flac",
+        "Samples/oh/htom/oh_htom_center_vl14.flac",
+        "Samples/room/htom/room_htom_center_vl14.flac"
+      ],
       "peakDb": -5.251289846485083,
-      "attackDb": -17.62632591439857
+      "attackDb": -17.62632591439857,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_hi/7.mp3",
-      "source": "Samples/mid/htom/mid_htom_center_vl15.flac",
+      "source": [
+        "Samples/kickmic/htom/kickmic_htom_center_vl15.flac",
+        "Samples/snaremic/htom/snaremic_htom_center_vl15.flac",
+        "Samples/oh/htom/oh_htom_center_vl15.flac",
+        "Samples/room/htom/room_htom_center_vl15.flac"
+      ],
       "peakDb": -2.612919264157137,
-      "attackDb": -15.894375844797155
+      "attackDb": -15.894375844797155,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/0.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl2.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl2.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl2.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl2.flac",
+        "Samples/room/ltom/room_ltom_center_vl2.flac"
+      ],
       "peakDb": -31.542699123296533,
-      "attackDb": -40.69722807493147
+      "attackDb": -40.69722807493147,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/1.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl3.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl3.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl3.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl3.flac",
+        "Samples/room/ltom/room_ltom_center_vl3.flac"
+      ],
       "peakDb": -28.870630757883706,
-      "attackDb": -37.65447884136644
+      "attackDb": -37.65447884136644,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/2.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl6.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl6.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl6.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl6.flac",
+        "Samples/room/ltom/room_ltom_center_vl6.flac"
+      ],
       "peakDb": -20.12446637595876,
-      "attackDb": -29.76062717854611
+      "attackDb": -29.76062717854611,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/3.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl7.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl7.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl7.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl7.flac",
+        "Samples/room/ltom/room_ltom_center_vl7.flac"
+      ],
       "peakDb": -14.917598484511585,
-      "attackDb": -25.71315009272706
+      "attackDb": -25.71315009272706,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/4.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl10.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl10.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl10.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl10.flac",
+        "Samples/room/ltom/room_ltom_center_vl10.flac"
+      ],
       "peakDb": -11.076115246972734,
-      "attackDb": -21.627155071934304
+      "attackDb": -21.627155071934304,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/5.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl11.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl11.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl11.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl11.flac",
+        "Samples/room/ltom/room_ltom_center_vl11.flac"
+      ],
       "peakDb": -9.117011555801323,
-      "attackDb": -20.700016813434257
+      "attackDb": -20.700016813434257,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/6.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl14.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl14.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl14.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl14.flac",
+        "Samples/room/ltom/room_ltom_center_vl14.flac"
+      ],
       "peakDb": -4.1001876402159585,
-      "attackDb": -15.568633701921451
+      "attackDb": -15.568633701921451,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "tom_lo/7.mp3",
-      "source": "Samples/mid/ltom/mid_ltom_center_vl15.flac",
+      "source": [
+        "Samples/kickmic/ltom/kickmic_ltom_center_vl15.flac",
+        "Samples/snaremic/ltom/snaremic_ltom_center_vl15.flac",
+        "Samples/oh/ltom/oh_ltom_center_vl15.flac",
+        "Samples/room/ltom/room_ltom_center_vl15.flac"
+      ],
       "peakDb": -3.5917805469073816,
-      "attackDb": -15.67632436658814
+      "attackDb": -15.67632436658814,
+      "mix": {
+        "kickmic": 1,
+        "snaremic": 1,
+        "oh": 1,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ直し、最初の0.1秒の大きさを元の出力にそろえた (peakDb は元の値)"
     }
   ]
 }
