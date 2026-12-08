@@ -63,6 +63,7 @@ import {
 } from "../music/chord";
 import type { Scale } from "../music/scale";
 import { SCALE_INTERVALS, scaleContains } from "../music/scale";
+import { buildProgressionV3, generateMelodyV3 } from "./songwriterV3";
 import {
   FX_DOWNLIFTER,
   FX_FALL,
@@ -135,6 +136,11 @@ export interface AutoComposeOptions {
   chordsOverride?: HarmonicChord[];
   /** 人間らしいタイミング / 強さの揺れを加えるか (既定: true)。 */
   humanize?: boolean;
+  /**
+   * 和音の進み方とメロディの作り方。既定は "v3" (2026-12-08 の作り直し)。
+   * "v2" は聞き比べ用に残してある以前の作り方。
+   */
+  engine?: "v2" | "v3";
 }
 
 export type SectionKind =
@@ -5434,6 +5440,7 @@ function* composeSteps(opts: AutoComposeOptions): Generator<void, ComposedSong, 
   void SCALE_INTERVALS;
 
   const sections = planSections(bars, style, rng);
+  const useV3 = opts.engine !== "v2";
   // ユーザーが Chord 層やコードパレットで進行を指定していればそれを優先。
   // 長さが足りなければ最後のコードを反復、超過分は切り捨て。
   let chords: HarmonicChord[];
@@ -5444,7 +5451,9 @@ function* composeSteps(opts: AutoComposeOptions): Generator<void, ComposedSong, 
       chords.push(src[Math.min(i, src.length - 1)]);
     }
   } else {
-    chords = buildProgression(scale, bars, style, sections, rng);
+    chords = useV3
+      ? buildProgressionV3(scale, bars, style, sections, rng)
+      : buildProgression(scale, bars, style, sections, rng);
   }
   // ロック: ♭VII 借用コードを進行に注入 (Sweet Child o' Mine 型)
   if (style === "rock" && !(opts.chordsOverride && opts.chordsOverride.length > 0)) {
@@ -5470,6 +5479,12 @@ function* composeSteps(opts: AutoComposeOptions): Generator<void, ComposedSong, 
   for (let i = 0; i < introHookBars; i++) {
     halfBarChords[introSec!.startBar + i] = halfBarChords[firstChorus!.startBar + i];
   }
+  // v3: サビの最後の小節は I で落ち着かせる (途中で V に変えると、締めの長い主音と濁る)
+  if (useV3) {
+    for (const sec of sections) {
+      if (sec.kind === "chorus" && sec.endBar - 1 < halfBarChords.length) halfBarChords[sec.endBar - 1] = null;
+    }
+  }
   const fitHalf = (notes: NoteEvent[], mode: "shift" | "revoice" | "melody") =>
     applyHalfBarChords(notes, mode, chords, halfBarChords, sections, scale, bpm);
   yield;
@@ -5480,11 +5495,16 @@ function* composeSteps(opts: AutoComposeOptions): Generator<void, ComposedSong, 
   const hasAcousticLead = !hasGuitarLead && (opts.includeAcoustic ?? false);
   const melodyHasOtherLead = hasGuitarLead || hasAcousticLead;
 
-  const melodyNotes = fitHalf((opts.includeMelody ?? true)
-    ? generateMelody(scale, chords, sections, bpm, style, melodyHasOtherLead, rng)
-    : [], "melody");
+  // v3 は小節の途中で変わる和音も息つぎも自分で考えて作るので、後からの手直しは掛けない
+  const melodyNotes = useV3
+    ? ((opts.includeMelody ?? true)
+      ? generateMelodyV3(scale, chords, halfBarChords, sections, bpm, style, rng)
+      : [])
+    : fitHalf((opts.includeMelody ?? true)
+      ? generateMelody(scale, chords, sections, bpm, style, melodyHasOtherLead, rng)
+      : [], "melody");
   // ユーザー指定の進行でなければ、メロディの最後の音を主音 (キーの "ド") に着地させる
-  addBreaths(melodyNotes, sections, bpm);
+  if (!useV3) addBreaths(melodyNotes, sections, bpm);
   // イントロのメロディをサビのフックの写しに置き換える (最初に曲の顔を聴かせる)
   if (introHookBars > 0) {
     const barSec = (60 / bpm) * 4;
