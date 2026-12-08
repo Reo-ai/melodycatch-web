@@ -567,7 +567,7 @@ export default function Studio({ scale, onScaleChange }: StudioProps) {
   const [autoComposeStyle, setAutoComposeStyle] = useState<ComposerStyle>("pop");
   /** 生ドラムキット選択 (kit1=Ludwig Rock, kit2=Basic, kit3=Jazz, kit4=Electro) */
   // 既定は強弱対応のリアルな Studio キット
-  const [acousticDrumKit, setAcousticDrumKitState] = useState<AcousticDrumKitId>("studio");
+  const [acousticDrumKit, setAcousticDrumKitState] = useState<AcousticDrumKitId>("studioV2");
   /** ギター ボイシング指定 (Verse 等の弾き方を強制) */
   const [autoComposeGuitarVoicing, setAutoComposeGuitarVoicing] = useState<GuitarVoicingStyle>("auto");
   // 既定は「1 曲として成り立つ」フルサイズ (イントロ〜2番〜ラスサビ〜アウトロ)
@@ -661,7 +661,7 @@ export default function Studio({ scale, onScaleChange }: StudioProps) {
         setAutoComposeWriteDrum(false);
         setAutoComposeWriteVocal(false);
         setAutoComposeGuitarVoicing("auto");
-        setAcousticDrumKitState("studio");
+        setAcousticDrumKitState("studioV2"); // 2026-12-08 最初のキットを新しい生ドラムに (内海さんの聞き比べで決定)
         setSynthToneState("synth"); // ロックのシンセは速い合いの手なのでシンセ音色
         setLeadToneState("guitar"); // ロックの主役はギター
         setGuitarTypeState("distortion");
@@ -681,7 +681,7 @@ export default function Studio({ scale, onScaleChange }: StudioProps) {
         setAutoComposeWriteDrum(false);
         setAutoComposeWriteVocal(false);
         setAutoComposeGuitarVoicing("lead");
-        setAcousticDrumKitState("studio");
+        setAcousticDrumKitState("studioV2"); // 2026-12-08 最初のキットを新しい生ドラムに (内海さんの聞き比べで決定)
         break;
       case "jazz":
         // 標準 4 ピース: ピアノ + ベース + 生ドラム (ジャズキット) + FX
@@ -715,7 +715,7 @@ export default function Studio({ scale, onScaleChange }: StudioProps) {
         setAutoComposeWriteAcoustic(true);
         setGuitarTypeState("clean");
         setAutoComposeWriteDrumAcoustic(true);
-        setAcousticDrumKitState("studio");
+        setAcousticDrumKitState("studioV2"); // 2026-12-08 最初のキットを新しい生ドラムに (内海さんの聞き比べで決定)
         setSynthToneState("strings");
         setLeadToneState("violin");
         setAutoComposeWriteVocal(false);
