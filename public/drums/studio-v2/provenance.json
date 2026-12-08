@@ -52,99 +52,291 @@
     },
     {
       "output": "snare/0.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl3.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl3.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl3.flac",
+        "Samples/oh/snare/oh_snare_center_vl3.flac",
+        "Samples/room/snare/room_snare_center_vl3.flac"
+      ],
       "peakDb": -36.16823108629276,
-      "attackDb": -50.162501690987995
+      "attackDb": -50.162501690987995,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/1.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl4.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl4.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl4.flac",
+        "Samples/oh/snare/oh_snare_center_vl4.flac",
+        "Samples/room/snare/room_snare_center_vl4.flac"
+      ],
       "peakDb": -33.04210649859018,
-      "attackDb": -47.45231620589184
+      "attackDb": -47.45231620589184,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/2.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl7.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl7.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl7.flac",
+        "Samples/oh/snare/oh_snare_center_vl7.flac",
+        "Samples/room/snare/room_snare_center_vl7.flac"
+      ],
       "peakDb": -28.356231259760442,
-      "attackDb": -42.245396781687674
+      "attackDb": -42.245396781687674,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/3.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl8.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl8.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl8.flac",
+        "Samples/oh/snare/oh_snare_center_vl8.flac",
+        "Samples/room/snare/room_snare_center_vl8.flac"
+      ],
       "peakDb": -27.89421292355697,
-      "attackDb": -41.31704133985376
+      "attackDb": -41.31704133985376,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/4.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl11.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl11.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl11.flac",
+        "Samples/oh/snare/oh_snare_center_vl11.flac",
+        "Samples/room/snare/room_snare_center_vl11.flac"
+      ],
       "peakDb": -23.324474817203907,
-      "attackDb": -36.268542608980695
+      "attackDb": -36.268542608980695,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/5.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl12.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl12.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl12.flac",
+        "Samples/oh/snare/oh_snare_center_vl12.flac",
+        "Samples/room/snare/room_snare_center_vl12.flac"
+      ],
       "peakDb": -22.838275968450784,
-      "attackDb": -35.82118073663552
+      "attackDb": -35.82118073663552,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/6.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl15.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl15.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl15.flac",
+        "Samples/oh/snare/oh_snare_center_vl15.flac",
+        "Samples/room/snare/room_snare_center_vl15.flac"
+      ],
       "peakDb": -21.496614471849806,
-      "attackDb": -34.70920452214394
+      "attackDb": -34.70920452214394,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/7.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl16.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl16.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl16.flac",
+        "Samples/oh/snare/oh_snare_center_vl16.flac",
+        "Samples/room/snare/room_snare_center_vl16.flac"
+      ],
       "peakDb": -20.388242978072864,
-      "attackDb": -33.754836852732154
+      "attackDb": -33.754836852732154,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/8.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl19.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl19.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl19.flac",
+        "Samples/oh/snare/oh_snare_center_vl19.flac",
+        "Samples/room/snare/room_snare_center_vl19.flac"
+      ],
       "peakDb": -19.206243818669396,
-      "attackDb": -31.83241673718912
+      "attackDb": -31.83241673718912,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/9.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl20.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl20.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl20.flac",
+        "Samples/oh/snare/oh_snare_center_vl20.flac",
+        "Samples/room/snare/room_snare_center_vl20.flac"
+      ],
       "peakDb": -17.108520048943618,
-      "attackDb": -30.698779268731293
+      "attackDb": -30.698779268731293,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/10.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl23.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl23.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl23.flac",
+        "Samples/oh/snare/oh_snare_center_vl23.flac",
+        "Samples/room/snare/room_snare_center_vl23.flac"
+      ],
       "peakDb": -15.22736269398997,
-      "attackDb": -27.805522020534635
+      "attackDb": -27.805522020534635,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/11.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl24.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl24.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl24.flac",
+        "Samples/oh/snare/oh_snare_center_vl24.flac",
+        "Samples/room/snare/room_snare_center_vl24.flac"
+      ],
       "peakDb": -14.505123363956482,
-      "attackDb": -27.65143888941068
+      "attackDb": -27.65143888941068,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/12.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl29.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl29.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl29.flac",
+        "Samples/oh/snare/oh_snare_center_vl29.flac",
+        "Samples/room/snare/room_snare_center_vl29.flac"
+      ],
       "peakDb": -10.884042699002968,
-      "attackDb": -23.5576149932886
+      "attackDb": -23.5576149932886,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/13.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl30.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl30.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl30.flac",
+        "Samples/oh/snare/oh_snare_center_vl30.flac",
+        "Samples/room/snare/room_snare_center_vl30.flac"
+      ],
       "peakDb": -9.31731246513186,
-      "attackDb": -23.29182141470843
+      "attackDb": -23.29182141470843,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/14.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl35.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl35.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl35.flac",
+        "Samples/oh/snare/oh_snare_center_vl35.flac",
+        "Samples/room/snare/room_snare_center_vl35.flac"
+      ],
       "peakDb": -5.6247015018840765,
-      "attackDb": -19.10900189669228
+      "attackDb": -19.10900189669228,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "snare/15.mp3",
-      "source": "Samples/snaremic/snare/snaremic_snare_center_vl36.flac",
+      "source": [
+        "Samples/kickmic/snare/kickmic_snare_center_vl36.flac",
+        "Samples/snaremic/snare/snaremic_snare_center_vl36.flac",
+        "Samples/oh/snare/oh_snare_center_vl36.flac",
+        "Samples/room/snare/room_snare_center_vl36.flac"
+      ],
       "peakDb": -5.678469020864949,
-      "attackDb": -18.69294526728462
+      "attackDb": -18.69294526728462,
+      "mix": {
+        "kickmic": 1.0,
+        "snaremic": 1.0,
+        "oh": 1.0,
+        "room": 0.35
+      },
+      "note": "2026-12-08: 4本のマイクを混ぜ、7%低くして胴(200Hz)と芯(4.5kHz)を足し軽く圧をかけた。最初の0.1秒の大きさは元の出力にそろえた (peakDb は元の値)"
     },
     {
       "output": "rim/0.mp3",
